@@ -1,6 +1,6 @@
 {
   "version": "3.0-observed-20260930",
-  "updated_at": "2026-11-30T11:38:37.547161+00:00",
+  "updated_at": "2026-12-01T03:47:10.662517+00:00",
   "records": [
     {
       "version": "3.0-observed-20260930",
@@ -13817,23 +13817,23 @@
     {
       "version": "3.0-observed-20260930",
       "scores": {
-        "weighted_risk": 50.335484812019104,
-        "weighted_opportunity": 22.915071290522555,
+        "weighted_risk": 45.03518943952157,
+        "weighted_opportunity": 22.834482004157096,
         "macro_adjustment": 7.0,
         "neutral_baseline": 7.461401013747584,
-        "net_risk": 26.959012507748966
+        "net_risk": 21.739306421616888
       },
       "components": [
         {
           "id": 2,
-          "risk_score": 30,
-          "opportunity_score": 76,
+          "risk_score": 20,
+          "opportunity_score": 25,
           "effective_weight": 1.2420000000000002
         },
         {
           "id": 1,
-          "risk_score": 30,
-          "opportunity_score": 0,
+          "risk_score": 12,
+          "opportunity_score": 68,
           "effective_weight": 0.925
         },
         {
@@ -13865,75 +13865,75 @@
         "dix": {
           "error": false,
           "is_mock": false,
-          "dix": 42.541686327659264,
-          "gex": 3261561960.460001,
+          "dix": 45.05976880790867,
+          "gex": 3673138975.5999966,
           "df": {
             "rows": [
-              {
-                "index": 3916,
-                "date": "2026-11-25T00:00:00",
-                "price": 7182.78,
-                "dix": 42.99033257945093,
-                "gex": 920194442.55
-              },
               {
                 "index": 3917,
                 "date": "2026-11-27T00:00:00",
                 "price": 7297.49,
                 "dix": 42.541686327659264,
                 "gex": 3261561960.460001
+              },
+              {
+                "index": 3918,
+                "date": "2026-11-30T00:00:00",
+                "price": 7344.73,
+                "dix": 45.05976880790867,
+                "gex": 3673138975.5999966
               }
             ],
             "metadata": {}
           },
-          "data_date": "2026-11-27",
-          "fetched_at": "2026-11-27 收盘（SqueezeMetrics）"
+          "data_date": "2026-11-30",
+          "fetched_at": "2026-11-30 收盘（SqueezeMetrics）"
         },
         "vix": {
-          "vix": 23.81,
-          "vix3m": 23.82,
-          "ratio": 1.0,
-          "prev_ratio": 0.929,
-          "bottom_active": true,
+          "vix": 21.96,
+          "vix3m": 22.63,
+          "ratio": 1.031,
+          "prev_ratio": 1.0,
+          "bottom_active": false,
           "top_active": false,
           "error": false,
-          "vix_diag_status": "🟢 抄底激活：期限比率率先跨线上破或低位动能金叉",
-          "vix_ratio_diag": "【比率均线跨线/金叉修复】当前比率(1.000) [EMA5:0.965, EMA21:1.007]。期限结构摆脱深度倒挂或低位达成共振修复，意味着恐慌衰竭，右侧安全抄底黄金点激活。",
-          "vix_spot_diag": "【现货常态理性】当前VIX现货为 23.81，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
+          "vix_diag_status": "🟢 状态中性：健康常态化牛市状态",
+          "vix_ratio_diag": "【比率常态健康中轴】当前比率(1.031)在1.0-1.15 Contango区间稳健运行 [EMA5:0.987, EMA21:1.009]。期限结构和情绪动能健康，大盘暂无宏观性异动异变风险。",
+          "vix_spot_diag": "【现货常态理性】当前VIX现货为 21.96，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
           "df": {
             "rows": [
-              {
-                "date": "2026-11-25T00:00:00",
-                "^VIX": 28.29,
-                "^VIX3M": 26.29,
-                "Ratio": 0.9293036408624956,
-                "Ratio_Fast": 0.9473327923798534,
-                "Ratio_Slow": 1.007619670641434
-              },
               {
                 "date": "2026-11-27T00:00:00",
                 "^VIX": 23.81,
                 "^VIX3M": 23.82,
                 "Ratio": 1.0004199916001681,
                 "Ratio_Fast": 0.9650285254532917,
-                "Ratio_Slow": 1.0069651543649552
+                "Ratio_Slow": 1.0069651565730617
+              },
+              {
+                "date": "2026-11-30T00:00:00",
+                "^VIX": 21.96,
+                "^VIX3M": 22.63,
+                "Ratio": 1.0305100182149363,
+                "Ratio_Fast": 0.9868556897071732,
+                "Ratio_Slow": 1.0091055985405049
               }
             ],
             "metadata": {
               "quote_mode": "daily_fallback"
             }
           },
-          "fetched_at": "2026-11-27 日线",
+          "fetched_at": "2026-11-30 日线",
           "quote_mode": "daily_fallback",
           "quote_age_minutes": null,
           "quote_sources": "CBOE EOD"
         },
         "crypto": {
-          "btc_price": "$60,009.00",
-          "price_trend": "上涨",
-          "oi": "$2,835,196,201 USD",
+          "btc_price": "$59,616.00",
+          "price_trend": "下跌",
+          "oi": "$2,831,421,142 USD",
           "oi_trend": "温和扩张",
-          "funding_rate": "0.0037%",
+          "funding_rate": "0.0048%",
           "diag_status": "⚪ 【震荡博弈/观望】价格均线缠绕，OI变动平缓(温和扩张)，系统处于风险真空期。",
           "bottom_active": false,
           "top_active": false,
@@ -13941,42 +13941,42 @@
           "hist_df": {
             "rows": [
               {
-                "timestamp": "2026-11-28T00:00:00+00:00",
-                "close": 59374.2,
-                "oi": 2817857643.9178,
-                "funding_rate": 0.004412708937976666,
-                "oi_ma7": 2791483131.652214,
-                "price_ma7": 60385.5
-              },
-              {
                 "timestamp": "2026-11-29T00:00:00+00:00",
                 "close": 60009.0,
                 "oi": 2835196200.9615,
                 "funding_rate": 0.003696763762106667,
-                "oi_ma7": 2790786925.964586,
+                "oi_ma7": 2790786925.9645853,
                 "price_ma7": 60205.52857142857
+              },
+              {
+                "timestamp": "2026-11-30T00:00:00+00:00",
+                "close": 59616.0,
+                "oi": 2831421141.5683,
+                "funding_rate": 0.004754245829323333,
+                "oi_ma7": 2795323177.1943283,
+                "price_ma7": 59968.84285714285
               }
             ],
             "metadata": {}
           },
-          "data_date": "2026-11-29",
-          "fetched_at": "2026-11-29 UTC 日线（非实时BTC）"
+          "data_date": "2026-11-30",
+          "fetched_at": "2026-11-30 UTC 日线（非实时BTC）"
         },
         "quant": {
           "error": false,
           "cta_status": "多头趋势/系统性买入中",
-          "cboe_corr": "相关性:19.96(Z:1.2)",
-          "cboe_disp": "离散度:41.35(Z:1.6)",
-          "spy_rsp_ratio": 3.3426,
+          "cboe_corr": "相关性:18.25(Z:0.9)",
+          "cboe_disp": "离散度:39.26(Z:0.8)",
+          "spy_rsp_ratio": 3.3667,
           "cta_bottom_active": false,
           "cta_top_active": false,
           "corr_bottom_active": false,
           "breadth_top_active": true,
           "corr_is_broken": false,
-          "corr_date": "2026-11-27",
-          "dspx_date": "2026-11-27",
-          "corr_diag": "【相关性升温(Z:1.2)】全市场同涨同跌共振加剧",
-          "disp_diag": "【离散度分化发散(Z:1.6)】两极分化加剧，抱团失血效应显著",
+          "corr_date": "2026-11-30",
+          "dspx_date": "2026-11-30",
+          "corr_diag": "【相关性升温(Z:0.9)】全市场同涨同跌共振加剧",
+          "disp_diag": "【离散度分化发散(Z:0.8)】两极分化加剧，抱团失血效应显著",
           "combined_diag": "⚡ 【象限 I: 双高危机】宏观剧震引发系统流动性冲击与内部结构剧烈撕裂并发（观望，严防无差别闪崩）",
           "corr_risk_level": "高风险",
           "corr_risk_diag": "相关性升温与离散度发散同步出现，说明指数层面与内部结构同时承压，容易从局部抱团扩散为系统波动。",
@@ -13986,21 +13986,21 @@
                 "Date": "2026-11-27T00:00:00",
                 "corr": 19.96,
                 "corr_fast": 23.791080135086702,
-                "corr_slow": 19.42507621515712,
+                "corr_slow": 19.42507621523968,
                 "dspx": 41.35,
                 "dsp_fast": 41.62052894426265,
-                "dsp_slow": 39.80259633913487,
+                "dsp_slow": 39.802596339145914,
                 "cta_shorts": 0,
                 "cta_longs": 0
               },
               {
                 "Date": "2026-11-30T00:00:00",
-                "corr": null,
-                "corr_fast": null,
-                "corr_slow": null,
-                "dspx": null,
-                "dsp_fast": null,
-                "dsp_slow": null,
+                "corr": 18.25,
+                "corr_fast": 21.944053423391136,
+                "corr_slow": 19.31825110476335,
+                "dspx": 39.26,
+                "dsp_fast": 40.83368596284177,
+                "dsp_slow": 39.753269399223555,
                 "cta_shorts": 0,
                 "cta_longs": 0
               }
@@ -14009,22 +14009,22 @@
           },
           "data_source": "live_market_sources",
           "cache_age_hours": 0.0,
-          "fetched_at": "2026-11-30 06:35 ET",
-          "quote_mode": "premarket",
-          "quote_age_minutes": 2.7,
-          "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
+          "fetched_at": "2026-11-30 日线",
+          "quote_mode": "daily_fallback",
+          "quote_age_minutes": null,
+          "quote_sources": "日线历史源"
         },
         "macro": {
           "error": false,
           "level": "中高风险",
           "status": "🟠 宏观补充雷达：债券/波动/信用有边际压力，进攻信号需要打折。",
-          "details": "HYG/LQD使用盘前/日内快照；MOVE/VVIX仍按官方盘后日线；HYG/LQD信用比率走弱Z:-1.6，信用风险偏好退潮",
+          "details": "HYG/LQD信用比率走弱Z:-1.6，信用风险偏好退潮",
           "risk_points": 7,
           "opportunity_points": 0,
           "net_adjustment": 7,
           "source_dates": {
-            "^MOVE": "2026-11-27",
-            "^VVIX": "2026-11-27",
+            "^MOVE": "2026-11-30",
+            "^VVIX": "2026-11-30",
             "HYG": "2026-11-30",
             "LQD": "2026-11-30"
           },
@@ -14039,43 +14039,34 @@
               },
               {
                 "index": "2026-11-30T00:00:00",
-                "^MOVE": null,
-                "HYG": 76.66,
-                "LQD": 104.0262,
-                "^VVIX": null
+                "^MOVE": 94.3667984008789,
+                "HYG": 76.62000274658203,
+                "LQD": 103.97000122070312,
+                "^VVIX": 100.91
               }
             ],
             "metadata": {
               "quote_mode": "daily_fallback"
             }
           },
-          "fetched_at": "2026-11-30 06:14 ET",
-          "quote_mode": "premarket",
-          "quote_age_minutes": 24.6,
-          "quote_sources": "Nasdaq 公开报价（可能延迟）"
+          "fetched_at": "2026-11-30 日线",
+          "quote_mode": "daily_fallback",
+          "quote_age_minutes": null,
+          "quote_sources": "日线历史源"
         },
         "vxn": {
-          "current_spread": 9.53,
-          "current_ratio": 1.4,
-          "fast_curr": 9.67,
-          "slow_curr": 9.09,
+          "current_spread": 8.5,
+          "current_ratio": 1.39,
+          "fast_curr": 9.28,
+          "slow_curr": 9.04,
           "bottom_active": false,
           "top_active": true,
           "error": false,
           "combined_diag": "🌋 【火山口】独立踩踏发散中！触发多头硬熔断，严禁接飞刀！",
           "spread_diag": "【动能发散】快线运行于慢线上方，科技股情绪溢价处于风险积聚期。",
-          "ratio_diag": "【极端过热】比率(1.40)突破1.35。纳指多头对冲严重踩踏，极度拥挤。",
+          "ratio_diag": "【极端过热】比率(1.39)突破1.35。纳指多头对冲严重踩踏，极度拥挤。",
           "df_hist": {
             "rows": [
-              {
-                "date": "2026-11-25T00:00:00",
-                "^VXN": 38.53,
-                "^VIX": 28.29,
-                "Spread": 10.240000000000002,
-                "Ratio": 1.3619653587840228,
-                "Spread_Fast": 9.746100324068948,
-                "Spread_Slow": 9.04999152248444
-              },
               {
                 "date": "2026-11-27T00:00:00",
                 "^VXN": 33.34,
@@ -14083,60 +14074,49 @@
                 "Spread": 9.530000000000005,
                 "Ratio": 1.400251994960101,
                 "Spread_Fast": 9.674066882712633,
-                "Spread_Slow": 9.093628656804038
+                "Spread_Slow": 9.09362866186989
+              },
+              {
+                "date": "2026-11-30T00:00:00",
+                "^VXN": 30.46,
+                "^VIX": 21.96,
+                "Spread": 8.5,
+                "Ratio": 1.3870673952641166,
+                "Spread_Fast": 9.282711255141756,
+                "Spread_Slow": 9.039662419881719
               }
             ],
             "metadata": {
               "quote_mode": "daily_fallback"
             }
           },
-          "fetched_at": "2026-11-27 日线",
+          "fetched_at": "2026-11-30 日线",
           "quote_mode": "daily_fallback",
           "quote_age_minutes": null,
           "quote_sources": "CBOE EOD"
         },
         "quotes": {
-          "rows": [
-            {
-              "symbol": "SPY",
-              "price": 731.275,
-              "timestamp": "2026-11-30T11:38:04+00:00",
-              "source": "Yahoo 5分钟线（供应商可能延迟）"
-            },
-            {
-              "symbol": "QQQ",
-              "price": 656.38,
-              "timestamp": "2026-11-30T11:38:21+00:00",
-              "source": "Yahoo 5分钟线（供应商可能延迟）"
-            }
-          ],
-          "metadata": {
-            "provider_errors": [
-              "LQD Yahoo: 'close'",
-              "HYG Yahoo: 'close'",
-              "^VXN Yahoo: 'close'",
-              "^NDX Nasdaq: Nasdaq 缺少可验证的美东行情时间"
-            ]
-          }
+          "rows": [],
+          "metadata": {}
         },
         "source_dates": {
-          "DIX": "2026-11-27",
-          "VIX/VIX3M": "2026-11-27",
-          "VXN/VIX": "2026-11-27",
+          "DIX": "2026-11-30",
+          "VIX/VIX3M": "2026-11-30",
+          "VXN/VIX": "2026-11-30",
           "ETF": "2026-11-30",
-          "COR1M": "2026-11-27",
-          "DSPX": "2026-11-27",
-          "OKX": "2026-11-29",
-          "^MOVE": "2026-11-27",
-          "^VVIX": "2026-11-27",
+          "COR1M": "2026-11-30",
+          "DSPX": "2026-11-30",
+          "OKX": "2026-11-30",
+          "^MOVE": "2026-11-30",
+          "^VVIX": "2026-11-30",
           "HYG": "2026-11-30",
           "LQD": "2026-11-30"
         }
       },
-      "id": "7a706628b58fc46c01e2ae23ad9053d5a186fc2af4671acc0732458b13d4e27a",
-      "observed_at": "2026-11-30T11:38:37.547161+00:00",
+      "id": "365b2015b216d80c7dc6129af7cf6c8f9a8b8cad00fbae1e72ed446884098a02",
+      "observed_at": "2026-12-01T03:47:10.662517+00:00",
       "trade_date": "2026-11-30",
-      "session": "premarket",
+      "session": "closed",
       "quality_ok": true,
       "input_trade_date": "2026-11-30",
       "origin": "scheduled_observation"
