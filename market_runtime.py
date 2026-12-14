@@ -159,7 +159,8 @@ def massive_quotes():
     enabled = config('ENABLE_PAID_VOLATILITY_SOURCE', 'false').lower() in ('true','1','yes')
     if not enabled or not key:
         return []
-    mapping = {'^NDX':'I:NDX','^GSPC':'I:SPX','^VIX':'I:VIX','^VIX3M':'I:VIX3M','^VXN':'I:VXN','^VVIX':'I:VVIX'}
+    mapping = {'^NDX':'I:NDX','^GSPC':'I:SPX','^VIX':'I:VIX','^VIX3M':'I:VIX3M',
+               '^VXN':'I:VXN','^VVIX':'I:VVIX','^COR1M':'I:COR1M','^DSPX':'I:DSPX'}
     for pair in config('MASSIVE_VOL_TICKERS').split(','):
         if '=' in pair:
             a,b = pair.split('=',1)

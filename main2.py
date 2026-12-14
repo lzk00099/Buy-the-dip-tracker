@@ -82,7 +82,7 @@ YAHOO_CORE_TICKERS = ['QQQ', 'SPY', 'IWM', 'RSP', 'HYG', 'LQD', '^MOVE', '^NDX',
 YAHOO_REQUIRED_TICKERS = ['QQQ', 'SPY', 'IWM', 'RSP']
 INTRADAY_ETF_TICKERS = ['QQQ', 'SPY', 'IWM', 'RSP', 'HYG', 'LQD']
 # 仅一个低频 Yahoo 批次：能拿到即覆盖 CBOE/Yahoo 日线，缺失或过期则自动保留日线。
-INTRADAY_VOL_TICKERS = ['^VIX', '^VIX3M', '^VXN', '^VVIX', '^MOVE']
+INTRADAY_VOL_TICKERS = ['^VIX', '^VIX3M', '^VXN', '^VVIX', '^MOVE', '^COR1M', '^DSPX']
 INTRADAY_TTL_SECONDS = 600
 # Massive（原 Polygon）指数 REST 快照可作为 CBOE 波动率指数的可选实时源。
 # 真实指数数据受许可约束；默认代码表仅在用户账号实际有相应 entitlement 时生效。
@@ -91,6 +91,8 @@ MASSIVE_VOLATILITY_DEFAULT_TICKERS = {
     '^VIX3M': 'I:VIX3M',
     '^VXN': 'I:VXN',
     '^VVIX': 'I:VVIX',
+    '^COR1M': 'I:COR1M',
+    '^DSPX': 'I:DSPX',
 }
 MASSIVE_VOLATILITY_TTL_SECONDS = 60
 US_EASTERN = ZoneInfo("America/New_York")
@@ -894,6 +896,21 @@ def calculate_quant_and_breadth_signals():
         
         corr_official = fetch_cboe_official_history('COR1M')
         dspx_official = fetch_cboe_official_history('DSPX')
+
+        # These quotes are display-only. Signal calculations below continue to
+        # use the CBOE official daily histories, so live points never contaminate
+        # the daily baseline or rolling statistics.
+        intraday_phase = get_market_session()['session']
+        quote_frame = mr.validate_quotes(fetch_intraday_snapshot())
+        def cboe_index_snapshot(symbol):
+            if intraday_phase != 'regular' or symbol not in quote_frame.index:
+                return None
+            row = quote_frame.loc[symbol]
+            stamp = pd.Timestamp(row['timestamp'])
+            return {'value': float(row['price']), 'timestamp': stamp.isoformat(),
+                    'source': str(row['source'])}
+        corr_intraday = cboe_index_snapshot('^COR1M')
+        dspx_intraday = cboe_index_snapshot('^DSPX')
         
         corr_series = corr_official.dropna().tail(260)
         dspx_series = dspx_official.dropna().tail(260)
@@ -1042,6 +1059,9 @@ def calculate_quant_and_breadth_signals():
             "corr_is_broken": corr_is_broken,
             "corr_date": corr_official.index[-1].date().isoformat() if not corr_official.empty else None,
             "dspx_date": dspx_official.index[-1].date().isoformat() if not dspx_official.empty else None,
+            "corr_intraday": corr_intraday,
+            "dspx_intraday": dspx_intraday,
+            "cboe_intraday_phase": intraday_phase,
             "corr_diag": corr_diag,          
             "disp_diag": disp_diag,      
             "combined_diag": combined_diag,  
@@ -1547,6 +1567,24 @@ def breadth_snapshot_note(data):
         f"当前未取得有效同步盘中快照，显示的比值 {data.get('spy_rsp_ratio', 'N/A')} 不是盘中值。"
     )
 
+def cboe_index_snapshot_note(data):
+    if data.get('cboe_intraday_phase') != 'regular':
+        return "<br>COR1M/DSPX盘中替代快照：当前非常规交易时段；显示CBOE官方日线基准。"
+    rows = []
+    for label, key in [('COR1M', 'corr_intraday'), ('DSPX', 'dspx_intraday')]:
+        quote = data.get(key)
+        if not quote:
+            rows.append(f"{label}：暂无可验证的盘中快照")
+            continue
+        stamp = pd.Timestamp(quote['timestamp']).tz_convert(US_EASTERN)
+        source = quote.get('source', '授权指数源')
+        state = '实时' if 'REAL-TIME' in source.upper() else ('延迟' if 'DELAYED' in source.upper() else '供应商报价')
+        rows.append(
+            f"{label} {quote['value']:.2f} · {state} · "
+            f"{stamp.strftime('%Y-%m-%d %H:%M:%S ET')} · {source}"
+        )
+    return "<br>盘中替代快照（仅展示；信号仍以CBOE日线计算）：" + "；".join(rows)
+
 vix_freshness_note = quote_freshness_note(vix_data)
 quant_freshness_note = quote_freshness_note(quant_data)
 vxn_freshness_note = quote_freshness_note(vxn_vix_data)
@@ -1676,7 +1714,7 @@ switches = [
         "bottom_active": quant_data["corr_bottom_active"] if not quant_data["error"] else False,
         "top_active": quant_data["breadth_top_active"] if not quant_data["error"] else False,
         "value": f"{quant_data.get('cboe_corr', 'N/A')} | {quant_data.get('cboe_disp', 'N/A')}",
-        "source": "CBOE COR1M/DSPX 日线 ✖ SPY/RSP 日内快照",
+        "source": "CBOE COR1M/DSPX 官方日线 + 授权指数盘中快照 + SPY/RSP 日内快照",
         "desc_bottom": "【抄底激活：恐慌死叉✖撕裂收敛】当相关性极值冲顶后向下死叉确立（恐慌抛售衰退），且离散度未出现背离爆发时激活。此时大盘无差别抛压清空，回归估值红利期。",
         "desc_top": "【风险等级预警】象限 I（相关性升温+离散度发散）按高风险预警；象限 III（相关性退潮+离散度发散）按高风险，若指数高位或相关性极低升级为极高风险；所有高风险/极高风险均触发红色预警。",
         "fetched_status": "数据抓取失败 🔴" if quant_data["error"] else (
@@ -1686,9 +1724,11 @@ switches = [
             f"<b>📉 离散度微观动能：</b>{quant_data.get('disp_diag', '无信息')}"
             f"{quant_cache_note}"
             f"{breadth_snapshot_note(quant_data)}"
+            f"{cboe_index_snapshot_note(quant_data)}"
+            f"<br>COR1M/DSPX信号基准：CBOE官方日线。"
             f"<br>COR1M日线：{quant_data.get('corr_date', '缺失')}；DSPX日线：{quant_data.get('dspx_date', '缺失')}"
         ),
-        "update_cycle": "CBOE日线 + ETF盘中快照",
+        "update_cycle": "CBOE日线基准 + 授权COR1M/DSPX盘中快照 + ETF盘中快照",
         "last_updated": f"COR1M {quant_data.get('corr_date','缺失')} / DSPX {quant_data.get('dspx_date','缺失')}"
     },
     {

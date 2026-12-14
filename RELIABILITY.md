@@ -19,6 +19,7 @@
 - 删除缺少历史OI/资金费率时用中性常数填补的回放曲线。旧回放还漏了MOVE宏观修正，与实时分类器并不完全相同，不能当作每天实录。
 - COR1M/DSPX不再补造常数；其均线只使用各自发布的真实交易日。VIX相关比率不再前向填充不同日期的指数。
 - 失效或落后输入会暂停有效综合信号，保存诊断，不把缺失当作中性。
+- 开关5的COR1M/DSPX信号始终使用CBOE官方日线历史；盘中可选显示Massive的COR1M/DSPX快照，注明REAL-TIME/DELAYED状态、来源与美东行情时间，不并入日线信号。仅在常规交易时段且报价通过时间校验时显示；盘前、盘后、休市或无授权时回到CBOE日线。
 - 图表只画该版本**真正采集过的有效观察**。每天取最后一次有效观察；这是混合频率模型的日内/盘后观察，不宣称是全部指标同一秒或官方最终收盘分数。采集日期不倒填为输入日期，避免将翌日输入写回昨日。
 - SQLite用于当前实例并发安全保存；GitHub `market-data` 分支是持久记录。Streamlit休眠、重启或重新部署后会重新加载数据分支。
 - 后台约每30分钟采集，并在夜间/次晨补采，不依赖网页是否打开。GitHub计划任务可能延迟；超过36小时没有更新时页面警示。GitHub可能停用长期无活动公共仓库的计划任务，应留意Actions通知。
@@ -58,7 +59,7 @@ ENABLE_PAID_VOLATILITY_SOURCE = "false"
 # 有对应指数权限并希望启用时，将上行改为true，再配置MASSIVE_API_KEY。
 ```
 
-后台也使用Alpaca/Massive时，在仓库Actions Secrets保存同名密钥；ALPACA_FEED、ENABLE_PAID_VOLATILITY_SOURCE及可选MASSIVE_VOL_TICKERS放Actions Variables。没有密钥仍尝试公开报价，缺源会明确标注。
+后台也使用Alpaca/Massive时，在仓库Actions Secrets保存同名密钥；ALPACA_FEED、ENABLE_PAID_VOLATILITY_SOURCE及可选MASSIVE_VOL_TICKERS放Actions Variables。Massive盘中指数需设置`ENABLE_PAID_VOLATILITY_SOURCE=true`并配置`MASSIVE_API_KEY`，且账号须有对应指数数据权限；默认尝试`I:COR1M`和`I:DSPX`。若账户使用不同ticker，可在`MASSIVE_VOL_TICKERS`配置覆盖，例如`^COR1M=I:COR1M,^DSPX=I:DSPX`。无授权、无覆盖或报价过期时不显示盘中值，继续使用CBOE日线并给出状态。
 
 第一次运行会在确认不存在时自动创建`market-data`分支。采集工作流只写该数据分支，不因每次采样触发Streamlit代码重新部署。仓库须允许GitHub Actions运行及工作流申请的contents写权限；无需给网页进程配置GitHub写入密钥。
 
