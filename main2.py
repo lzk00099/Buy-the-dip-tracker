@@ -1007,6 +1007,10 @@ def calculate_quant_and_breadth_signals():
         cboe_disp_text = f"离散度:{d_spot:.2f}(Z:{d_z:.1f})"
         breadth_latest = breadth_prices[['SPY','RSP']].dropna().iloc[-1]
         spy_rsp_ratio = breadth_latest['SPY'] / breadth_latest['RSP']
+        breadth_intraday_asof = breadth_prices.attrs.get('intraday_asof')
+        breadth_quote_mode = breadth_prices.attrs.get('quote_mode', 'daily_fallback')
+        breadth_quote_age = breadth_prices.attrs.get('quote_age_minutes')
+        breadth_quote_sources = breadth_prices.attrs.get('quote_sources', '最近收盘日线')
         
         df_hist = pd.DataFrame(index=data.index)
         df_hist['corr'] = corr_series
@@ -1024,6 +1028,13 @@ def calculate_quant_and_breadth_signals():
             "cboe_corr": cboe_corr_text,
             "cboe_disp": cboe_disp_text,
             "spy_rsp_ratio": round(spy_rsp_ratio, 4),
+            "spy_rsp_spy_price": float(breadth_latest['SPY']),
+            "spy_rsp_rsp_price": float(breadth_latest['RSP']),
+            "spy_rsp_quote_mode": breadth_quote_mode,
+            "spy_rsp_intraday_asof": breadth_intraday_asof,
+            "spy_rsp_quote_age_minutes": breadth_quote_age,
+            "spy_rsp_quote_sources": breadth_quote_sources,
+            "spy_rsp_data_date": pd.Timestamp(breadth_prices.index[-1]).date().isoformat(),
             "cta_bottom_active": cta_bottom_active,
             "cta_top_active": cta_top_active,
             "corr_bottom_active": corr_bottom_active,
@@ -1520,6 +1531,22 @@ def quote_freshness_note(data):
         "</span>"
     )
 
+def breadth_snapshot_note(data):
+    if data.get('spy_rsp_intraday_asof'):
+        stamp = pd.Timestamp(data['spy_rsp_intraday_asof']).tz_convert(US_EASTERN)
+        age = data.get('spy_rsp_quote_age_minutes')
+        age_text = f" · {age:.0f}分钟前" if isinstance(age, (int, float)) else ""
+        return (
+            f"<br>SPY/RSP同步盘中快照：SPY {data['spy_rsp_spy_price']:.2f} / "
+            f"RSP {data['spy_rsp_rsp_price']:.2f}；比值 {data['spy_rsp_ratio']:.4f}；"
+            f"{stamp.strftime('%Y-%m-%d %H:%M ET')}{age_text}；"
+            f"{data.get('spy_rsp_quote_sources', '盘中报价')}"
+        )
+    return (
+        f"<br>SPY/RSP：使用 {data.get('spy_rsp_data_date', '最近可用日期')} 收盘日线；"
+        f"当前未取得有效同步盘中快照，显示的比值 {data.get('spy_rsp_ratio', 'N/A')} 不是盘中值。"
+    )
+
 vix_freshness_note = quote_freshness_note(vix_data)
 quant_freshness_note = quote_freshness_note(quant_data)
 vxn_freshness_note = quote_freshness_note(vxn_vix_data)
@@ -1658,6 +1685,7 @@ switches = [
             f"<b>📊 相关性微观动能：</b>{quant_data.get('corr_diag', '无信息')}<br>"
             f"<b>📉 离散度微观动能：</b>{quant_data.get('disp_diag', '无信息')}"
             f"{quant_cache_note}"
+            f"{breadth_snapshot_note(quant_data)}"
             f"<br>COR1M日线：{quant_data.get('corr_date', '缺失')}；DSPX日线：{quant_data.get('dspx_date', '缺失')}"
         ),
         "update_cycle": "CBOE日线 + ETF盘中快照",
