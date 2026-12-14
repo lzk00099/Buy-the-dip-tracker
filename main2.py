@@ -2085,9 +2085,9 @@ for i, s in enumerate(switches):
         """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# 5. 纳指走势雷达引擎
+# 5. 指数趋势雷达引擎
 # -----------------------------------------------------------------------------
-st.markdown("### 🗺️ 指数 CTA 枢轴与技术低位区")
+st.markdown("### 🗺️ 指数枢轴与趋势关键位")
 index_choice = st.radio('选择指数', ['标普 500（SPX）', '纳指 100（NDX）'], horizontal=True)
 index_code, index_symbol = ('SPX','^GSPC') if index_choice.startswith('标普') else ('NDX','^NDX')
 
@@ -2111,35 +2111,51 @@ if not index_data.empty:
                        annotation_text=f"最新有效位 {latest_index:,.2f} · {market_data_timestamp(index_data)}",
                        annotation_position='top right')
     plotted_values = list(index_data.Close.tail(66))
-    levels = mr.technical_levels(index_data.Close)
+    levels = mr.technical_levels(index_data.Close,current_price=latest_index)
     if levels:
-        st.caption(f"技术参考更新至 {levels['asof']} 收盘；{index_code}现货指数。")
-        show_trend = st.checkbox('显示21/63/126日趋势失守参考（价格模型）',value=index_code=='NDX')
-        if show_trend:
-            for horizon,value in levels['trend_triggers'].items():
-                fig_index.add_hline(y=value,line_dash='dot',line_color='#e67e22',
-                                   annotation_text=f'{horizon}日趋势参考（模型） {value:,.0f}')
-                plotted_values.append(value)
+        st.caption(f"日线模型截至 {levels['asof']} 收盘 · 当前价时间 {market_data_timestamp(index_data)} · {index_code}现货指数")
+        status_cols = st.columns(4)
+        for col, horizon in zip(status_cols, ('21','63','126')):
+            level = levels['trend_triggers'][horizon]
+            close_state = levels['last_close_cross'][horizon] or levels['last_close_state'][horizon]
+            current_state = levels['trend_state'][horizon]
+            col.metric(f'{horizon}日趋势参考位', f'{level:,.2f}',
+                       f'{close_state} · 当前价{current_state}', delta_color='off')
+            fig_index.add_hline(y=level,line_dash='dot',line_color='#e67e22',
+                               annotation_text=f'{horizon}日转折参考 {level:,.0f} · {current_state}')
+            plotted_values.append(level)
+        status_cols[3].metric('63日区间位置', f"{levels['range_position_pct']:.0f}%",
+                              levels['relative_state'], delta_color='off')
         fig_index.add_hrect(y0=levels['support_low'],y1=levels['support_high'],fillcolor='#2ecc71',
-                            opacity=.12,line_width=0,annotation_text='20/63日收盘低位区（技术参考）')
-        plotted_values.extend([levels['support_low'],levels['support_high']])
-        st.caption('低位区由最近20/63日最低收盘价形成，每日更新；没有真实资金流证据，不能称为机构承接区。'
-                   '趋势参考为最近20/62/125个已完成交易日收盘均值，不是机构CTA实际仓位模型。')
+                            opacity=.12,line_width=0,annotation_text='20/63日低位参考区')
+        fig_index.add_hrect(y0=levels['resistance_low'],y1=levels['resistance_high'],fillcolor='#e74c3c',
+                            opacity=.10,line_width=0,annotation_text='20/63日高位参考区')
+        plotted_values.extend([levels['support_low'],levels['support_high'],
+                               levels['resistance_low'],levels['resistance_high']])
+        st.caption(
+            f"相对位置按现价在63个已完成收盘的高低区间计算；低位/高位分别指区间下方/上方20%。"
+            f"低位区 {levels['support_low']:,.2f}–{levels['support_high']:,.2f}；"
+            f"高位区 {levels['resistance_low']:,.2f}–{levels['resistance_high']:,.2f}。"
+            "趋势参考位按最近已完成收盘推算；状态同时展示最近收盘是否上破/下破，以及当前价位置。"
+            "这些是透明价格模型，不代表CTA真实持仓或必然交易触发。"
+        )
     institutional = mr.verified_levels(Path(__file__).with_name(index_code.lower()+'_levels.json'),instrument=index_code)
     if institutional:
         for level in institutional['levels']:
             fig_index.add_hline(y=level['value'],line_dash='dash',line_color='#c0392b',
-                               annotation_text=level['label'],annotation_position='bottom left')
+                               annotation_text=f"{level['label']} · {'现价在上方' if latest_index >= level['value'] else '现价在下方'}",
+                               annotation_position='bottom left')
             plotted_values.append(level['value'])
+            st.write(f"{level['label']}：{level['value']:,.2f} · "
+                     f"{'现价在枢轴上方' if latest_index >= level['value'] else '现价在枢轴下方'}")
         st.caption(f"报道日期：{institutional['asof']} · {institutional['publisher']}；"
                    f"看板陈旧保护到期：{institutional['expires']}（届时隐藏，非机构承诺的有效期）。")
-        st.info('公开报道将这些枢轴归于高盛；已核对报道，未独立取得高盛原始报告。'
-                '跌破枢轴表示趋势状态可能转弱，不代表必定触发卖单。')
-        st.link_button('查看CTA点位报道与归属',institutional['source_url'])
+        st.info(institutional.get('note', '来源模型阈值不代表真实CTA账户持仓或保证执行的交易点。'))
+        st.link_button('查看点位来源报告',institutional['source_url'])
     else:
-        st.info(f'当前没有经核对且未过期的{index_code}机构CTA点位。只显示明确标注的技术参考。')
+        st.info(f'当前没有经核对且未过期的{index_code}机构CTA点位；现价位于上/下方、相对高/低位状态由下方统一技术规则计算。')
     fig_index.update_xaxes(range=[index_data.index[-min(66,len(index_data))],index_data.index[-1]])
-    fig_index.update_layout(title=f'{index_code}：实际行情、报道枢轴与动态技术参考',template='plotly_white',
+    fig_index.update_layout(title=f'{index_code}：现价状态、机构枢轴与统一技术参考',template='plotly_white',
                             yaxis=dict(title=f'{index_code} 现货点数',range=[min(plotted_values)*.98,max(plotted_values)*1.02],
                                        tickformat=',.0f'),xaxis_rangeslider_visible=False,height=540,
                             margin=dict(l=20,r=20,t=40,b=20))

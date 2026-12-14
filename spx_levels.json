@@ -2,17 +2,15 @@
   "instrument": "SPX",
   "basis": "spot",
   "verified": true,
-  "verification": "public_secondary_report",
-  "asof": "2026-09-29",
-  "expires": "2026-10-06",
-  "publisher": "Tickmill / Patrick Munnelly",
-  "attributed_to": "Cullen Morgan, Goldman Sachs FICC & Equities",
-  "source_url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-sp500-positioning-key-levles-29926",
+  "verification": "publisher_model_signal",
+  "asof": "2026-12-12",
+  "expires": "2026-12-17",
+  "publisher": "Libella Group",
+  "attributed_to": "Libella trend-follower model; data through 2026-12-11 close",
+  "source_url": "https://www.libella-group.com/Libella_Positioning_Sentiment_12Dec2026.pdf",
   "levels": [
-    {"value": 7665, "label": "短期 CTA 枢轴（报道）7,665"},
-    {"value": 7444, "label": "中期 CTA 枢轴（报道）7,444"},
-    {"value": 6972, "label": "长期 CTA 枢轴（报道）6,972"}
+    {"value": 7483, "label": "趋势跟随模型转正位（SPX现货）"}
   ],
-  "reviewed_at": "2026-09-30",
-  "note": "已核对公开报道，未独立取得高盛原始报告。枢轴不是保证成交的抛售线。到期日是看板最多7天的陈旧数据保护规则，并非报告保证的有效期。"
+  "reviewed_at": "2026-12-14",
+  "note": "来源报告称Libella自有趋势跟随模型在S&P 500高于7,483时转为正向。这是提供者的模型阈值，不是高盛原始报告、CTA账户真实仓位或保证执行的交易点；数据截至12月11日收盘。看板到期日是陈旧保护规则，不代表发布者承诺的有效期。"
 }

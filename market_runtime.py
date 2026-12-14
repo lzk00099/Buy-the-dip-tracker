@@ -277,8 +277,8 @@ def normalize_dix(frame):
     return result
 
 
-def technical_levels(close, now=None):
-    """Transparent PRICE proxies, never represented as dealer/CTA positions."""
+def technical_levels(close, now=None, current_price=None):
+    """Comparable index price references; never represented as actual CTA positions."""
     info = market_session(now)
     series = close.dropna().sort_index()
     series = series.loc[series.index <= pd.Timestamp(info['last_completed'])]
@@ -288,9 +288,31 @@ def technical_levels(close, now=None):
     # Price at which a new close would equal its N-day SMA: mean of prior N-1 closes.
     triggers = {str(n):float(series.tail(n-1).mean()) for n in (21,63,126)}
     low20,low63 = float(series.tail(20).min()),float(series.tail(63).min())
+    high20,high63 = float(series.tail(20).max()),float(series.tail(63).max())
+    price = float(current_price) if current_price is not None else last
+    range_position = 50.0 if high63 <= low63 else 100 * (price - low63) / (high63 - low63)
+    relative_state = '相对低位' if range_position <= 20 else ('相对高位' if range_position >= 80 else '区间中部')
+    trend_state = {horizon:('位于参考线上方' if price >= level else '位于参考线下方')
+                   for horizon,level in triggers.items()}
+    last_close_state, last_close_cross = {}, {}
+    for horizon in triggers:
+        n = int(horizon)
+        close_trigger = float(series.iloc[:-1].tail(n-1).mean())
+        previous_trigger = float(series.iloc[:-2].tail(n-1).mean())
+        previous_close, completed_close = float(series.iloc[-2]), float(series.iloc[-1])
+        last_close_state[horizon] = '收盘站上参考位' if completed_close >= close_trigger else '收盘位于参考位下方'
+        last_close_cross[horizon] = (
+            '最近收盘上破' if previous_close < previous_trigger and completed_close >= close_trigger
+            else ('最近收盘下破' if previous_close >= previous_trigger and completed_close < close_trigger else None)
+        )
     return {'asof':series.index[-1].date().isoformat(),'last_close':last,
-            'trend_triggers':triggers,'support_low':min(low20,low63),
-            'support_high':max(low20,low63),'kind':'价格模型估算；非机构CTA或实际买盘'}
+            'current_price':price,'trend_triggers':triggers,'trend_state':trend_state,
+            'last_close_state':last_close_state,'last_close_cross':last_close_cross,
+            'support_low':min(low20,low63),'support_high':max(low20,low63),
+            'resistance_low':min(high20,high63),'resistance_high':max(high20,high63),
+            'range_low':low63,'range_high':high63,'range_position_pct':range_position,
+            'relative_state':relative_state,
+            'kind':'现货收盘价模型估算；非机构CTA或实际买盘'}
 
 
 def verified_levels(path, now=None, instrument='NDX'):
