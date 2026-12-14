@@ -1,6 +1,6 @@
 {
   "version": "3.0-observed-20260930",
-  "updated_at": "2026-12-14T17:21:15.854906+00:00",
+  "updated_at": "2026-12-14T17:28:23.886612+00:00",
   "records": [
     {
       "version": "3.0-observed-20260930",
@@ -17100,16 +17100,16 @@
           "fetched_at": "2026-12-11 收盘（SqueezeMetrics）"
         },
         "vix": {
-          "vix": 23.55,
-          "vix3m": 24.52,
-          "ratio": 1.041,
+          "vix": 23.65,
+          "vix3m": 24.64,
+          "ratio": 1.042,
           "prev_ratio": 1.042,
           "bottom_active": false,
           "top_active": false,
           "error": false,
           "vix_diag_status": "🟢 状态中性：健康常态化牛市状态",
-          "vix_ratio_diag": "【比率常态健康中轴】当前比率(1.041)在1.0-1.15 Contango区间稳健运行 [EMA5:1.036, EMA21:1.033]。期限结构和情绪动能健康，大盘暂无宏观性异动异变风险。",
-          "vix_spot_diag": "【现货常态理性】当前VIX现货为 23.55，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
+          "vix_ratio_diag": "【比率常态健康中轴】当前比率(1.042)在1.0-1.15 Contango区间稳健运行 [EMA5:1.037, EMA21:1.033]。期限结构和情绪动能健康，大盘暂无宏观性异动异变风险。",
+          "vix_spot_diag": "【现货常态理性】当前VIX现货为 23.65，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
           "df": {
             "rows": [
               {
@@ -17122,17 +17122,17 @@
               },
               {
                 "date": "2026-12-14T00:00:00",
-                "^VIX": 23.549999237060547,
-                "^VIX3M": 24.520000457763672,
-                "Ratio": 1.041189012829208,
-                "Ratio_Fast": 1.0363484429441818,
-                "Ratio_Slow": 1.0333021097208317
+                "^VIX": 23.649999618530273,
+                "^VIX3M": 24.639999389648438,
+                "Ratio": 1.041860456113601,
+                "Ratio_Fast": 1.0365722573723128,
+                "Ratio_Slow": 1.033363150019413
               }
             ],
             "metadata": {
               "quote_mode": "regular",
-              "intraday_asof": "2026-12-14T17:06:01+00:00",
-              "quote_age_minutes": 15.2,
+              "intraday_asof": "2026-12-14T17:13:16+00:00",
+              "quote_age_minutes": 15.1,
               "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
               "intraday_symbols": [
                 "^VIX",
@@ -17140,15 +17140,15 @@
               ]
             }
           },
-          "fetched_at": "2026-12-14 12:06 ET",
+          "fetched_at": "2026-12-14 12:13 ET",
           "quote_mode": "regular",
-          "quote_age_minutes": 15.2,
+          "quote_age_minutes": 15.1,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
         },
         "crypto": {
-          "btc_price": "$46,748.10",
+          "btc_price": "$46,639.10",
           "price_trend": "下跌",
-          "oi": "$2,223,964,524 USD",
+          "oi": "$2,225,741,510 USD",
           "oi_trend": "萎缩清算",
           "funding_rate": "-0.0012%",
           "diag_status": "⚪ 【震荡博弈/观望】价格均线缠绕，OI变动平缓(萎缩清算)，系统处于风险真空期。",
@@ -17167,11 +17167,11 @@
               },
               {
                 "timestamp": "2026-12-14T00:00:00+00:00",
-                "close": 46748.1,
-                "oi": 2223964524.4805,
+                "close": 46639.1,
+                "oi": 2225741510.0944,
                 "funding_rate": -0.00119236460061,
-                "oi_ma7": 2255462746.9566,
-                "price_ma7": 47660.81428571428
+                "oi_ma7": 2255716602.0443,
+                "price_ma7": 47645.24285714285
               }
             ],
             "metadata": {}
@@ -17184,7 +17184,14 @@
           "cta_status": "多头趋势/系统性买入中",
           "cboe_corr": "相关性:22.11(Z:1.3)",
           "cboe_disp": "离散度:37.82(Z:-0.1)",
-          "spy_rsp_ratio": 3.3214,
+          "spy_rsp_ratio": 3.321,
+          "spy_rsp_spy_price": 699.72998046875,
+          "spy_rsp_rsp_price": 210.6999969482422,
+          "spy_rsp_quote_mode": "regular",
+          "spy_rsp_intraday_asof": "2026-12-14T17:28:10+00:00",
+          "spy_rsp_quote_age_minutes": 0.2,
+          "spy_rsp_quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
+          "spy_rsp_data_date": "2026-12-14",
           "cta_bottom_active": false,
           "cta_top_active": false,
           "corr_bottom_active": false,
@@ -17226,9 +17233,9 @@
           },
           "data_source": "live_market_sources",
           "cache_age_hours": 0.0,
-          "fetched_at": "2026-12-14 12:21 ET",
+          "fetched_at": "2026-12-14 12:28 ET",
           "quote_mode": "regular",
-          "quote_age_minutes": 0.1,
+          "quote_age_minutes": 0.2,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
         },
         "macro": {
@@ -17257,15 +17264,15 @@
               {
                 "index": "2026-12-14T00:00:00",
                 "^MOVE": 91.32160186767578,
-                "HYG": 76.09500122070312,
-                "LQD": 104.09500122070312,
-                "^VVIX": 104.0199966430664
+                "HYG": 76.06500244140625,
+                "LQD": 104.06999969482422,
+                "^VVIX": 104.75
               }
             ],
             "metadata": {
               "quote_mode": "regular",
               "intraday_asof": "2026-12-14T17:02:15+00:00",
-              "quote_age_minutes": 19.0,
+              "quote_age_minutes": 26.1,
               "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
               "intraday_symbols": [
                 "^MOVE",
@@ -17275,13 +17282,13 @@
           },
           "fetched_at": "2026-12-14 12:02 ET",
           "quote_mode": "regular",
-          "quote_age_minutes": 19.0,
+          "quote_age_minutes": 26.1,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
         },
         "vxn": {
-          "current_spread": 7.32,
+          "current_spread": 7.35,
           "current_ratio": 1.31,
-          "fast_curr": 7.86,
+          "fast_curr": 7.87,
           "slow_curr": 8.47,
           "bottom_active": false,
           "top_active": false,
@@ -17302,18 +17309,18 @@
               },
               {
                 "date": "2026-12-14T00:00:00",
-                "^VXN": 30.8700008392334,
-                "^VIX": 23.549999237060547,
-                "Spread": 7.320001602172852,
-                "Ratio": 1.310828103580292,
-                "Spread_Fast": 7.861277364901907,
-                "Spread_Slow": 8.469863421303693
+                "^VXN": 31.0,
+                "^VIX": 23.649999618530273,
+                "Spread": 7.350000381469727,
+                "Ratio": 1.3107822621574525,
+                "Spread_Fast": 7.871276958000865,
+                "Spread_Slow": 8.472590583057954
               }
             ],
             "metadata": {
               "quote_mode": "regular",
-              "intraday_asof": "2026-12-14T17:06:01+00:00",
-              "quote_age_minutes": 15.2,
+              "intraday_asof": "2026-12-14T17:13:16+00:00",
+              "quote_age_minutes": 15.1,
               "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
               "intraday_symbols": [
                 "^VXN",
@@ -17321,23 +17328,23 @@
               ]
             }
           },
-          "fetched_at": "2026-12-14 12:06 ET",
+          "fetched_at": "2026-12-14 12:13 ET",
           "quote_mode": "regular",
-          "quote_age_minutes": 15.2,
+          "quote_age_minutes": 15.1,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
         },
         "quotes": {
           "rows": [
             {
-              "symbol": "QQQ",
-              "price": 636.5599975585938,
-              "timestamp": "2026-12-14T17:21:11+00:00",
+              "symbol": "^NDX",
+              "price": 26074.677734375,
+              "timestamp": "2026-12-14T17:28:19+00:00",
               "source": "Yahoo 5分钟线（供应商可能延迟）"
             },
             {
-              "symbol": "SPY",
-              "price": 701.2841186523438,
-              "timestamp": "2026-12-14T17:21:11+00:00",
+              "symbol": "QQQ",
+              "price": 634.9199829101562,
+              "timestamp": "2026-12-14T17:28:20+00:00",
               "source": "Yahoo 5分钟线（供应商可能延迟）"
             }
           ],
@@ -17359,8 +17366,8 @@
           "LQD": "2026-12-14"
         }
       },
-      "id": "c523f85f4b270a8792b7db7c90c563389ba36b4eb0a22c8b6e3c0ea781dd590c",
-      "observed_at": "2026-12-14T17:21:15.854906+00:00",
+      "id": "a62f723dd629b728eab65d59db645480bfc04eb2c08b7cae71ed61def845a222",
+      "observed_at": "2026-12-14T17:28:23.886612+00:00",
       "trade_date": "2026-12-14",
       "session": "regular",
       "quality_ok": true,
