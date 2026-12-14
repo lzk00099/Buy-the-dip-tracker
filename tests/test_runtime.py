@@ -96,11 +96,11 @@ def test_reports_expire_and_reject_futures(tmp_path):
 
 def test_spx_report_cannot_leak_into_ndx_chart():
     path=Path(__file__).parents[1]/'spx_levels.json'
-    report=mr.verified_levels(path,'2026-09-30',instrument='SPX')
-    assert [x['value'] for x in report['levels']]==[7665,7444,6972]
-    assert report['verification']=='public_secondary_report'
+    report=mr.verified_levels(path,'2026-12-14',instrument='SPX')
+    assert [x['value'] for x in report['levels']]==[7483]
+    assert report['verification']=='publisher_model_signal'
     assert mr.verified_levels(path,'2026-09-30',instrument='NDX') is None
-    assert mr.verified_levels(path,'2026-10-07',instrument='SPX') is None
+    assert mr.verified_levels(path,'2026-12-20',instrument='SPX') is None
 
 
 def test_persistence_survives_reopen_concurrent_and_deduplicates(tmp_path,monkeypatch):
