@@ -1,47 +1,4 @@
 {
-  "observed_at": "2026-12-15T21:43:09.097497+00:00",
-  "quotes": [
-    {
-      "symbol": "^VIX",
-      "price": 25.399999618530273,
-      "timestamp": "2026-12-15T21:15:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "RSP",
-      "price": 207.44,
-      "timestamp": "2026-12-15T21:20:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "HYG",
-      "price": 76.07,
-      "timestamp": "2026-12-15T21:35:27+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "LQD",
-      "price": 104.07,
-      "timestamp": "2026-12-15T21:42:00+00:00",
-      "source": "Nasdaq 公开报价（可能延迟）"
-    },
-    {
-      "symbol": "IWM",
-      "price": 256.67,
-      "timestamp": "2026-12-15T21:42:28+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "QQQ",
-      "price": 627.9487,
-      "timestamp": "2026-12-15T21:42:39+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "SPY",
-      "price": 689.4,
-      "timestamp": "2026-12-15T21:42:48+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    }
-  ]
+  "observed_at": "2026-12-16T06:29:28.075320+00:00",
+  "quotes": []
 }
