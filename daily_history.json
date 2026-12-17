@@ -1,6 +1,6 @@
 {
   "version": "3.0-observed-20260930",
-  "updated_at": "2026-12-17T16:37:29.953087+00:00",
+  "updated_at": "2026-12-17T18:21:26.768785+00:00",
   "records": [
     {
       "version": "3.0-observed-20260930",
@@ -18049,11 +18049,11 @@
     {
       "version": "3.0-observed-20260930",
       "scores": {
-        "weighted_risk": 42.04142508113627,
-        "weighted_opportunity": 18.768697808408998,
+        "weighted_risk": 40.83367975786748,
+        "weighted_opportunity": 20.459541260985304,
         "macro_adjustment": 3.0,
         "neutral_baseline": 7.461401013747584,
-        "net_risk": 18.811326258979687
+        "net_risk": 15.912737483134592
       },
       "components": [
         {
@@ -18088,8 +18088,8 @@
         },
         {
           "id": 3,
-          "risk_score": 32,
-          "opportunity_score": 20,
+          "risk_score": 22,
+          "opportunity_score": 34,
           "effective_weight": 0.6624
         }
       ],
@@ -18122,16 +18122,16 @@
           "fetched_at": "2026-12-16 收盘（SqueezeMetrics）"
         },
         "vix": {
-          "vix": 20.92,
-          "vix3m": 22.58,
-          "ratio": 1.079,
+          "vix": 20.61,
+          "vix3m": 22.31,
+          "ratio": 1.082,
           "prev_ratio": 1.031,
           "bottom_active": false,
           "top_active": false,
           "error": false,
           "vix_diag_status": "🟢 状态中性：健康常态化牛市状态",
-          "vix_ratio_diag": "【比率常态健康中轴】当前比率(1.079)在1.0-1.15 Contango区间稳健运行 [EMA5:1.044, EMA21:1.035]。期限结构和情绪动能健康，大盘暂无宏观性异动异变风险。",
-          "vix_spot_diag": "【现货常态理性】当前VIX现货为 20.92，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
+          "vix_ratio_diag": "【比率常态健康中轴】当前比率(1.082)在1.0-1.15 Contango区间稳健运行 [EMA5:1.045, EMA21:1.035]。期限结构和情绪动能健康，大盘暂无宏观性异动异变风险。",
+          "vix_spot_diag": "【现货常态理性】当前VIX现货为 20.61，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
           "df": {
             "rows": [
               {
@@ -18144,17 +18144,17 @@
               },
               {
                 "date": "2026-12-17T00:00:00",
-                "^VIX": 20.920000076293945,
-                "^VIX3M": 22.579999923706055,
-                "Ratio": 1.0793498968144453,
-                "Ratio_Fast": 1.04438394521061,
-                "Ratio_Slow": 1.0345144165741873
+                "^VIX": 20.610000610351562,
+                "^VIX3M": 22.309999465942383,
+                "Ratio": 1.0824841729862433,
+                "Ratio_Fast": 1.045428703934543,
+                "Ratio_Slow": 1.0347993507716235
               }
             ],
             "metadata": {
               "quote_mode": "regular",
-              "intraday_asof": "2026-12-17T16:22:16+00:00",
-              "quote_age_minutes": 15.2,
+              "intraday_asof": "2026-12-17T18:06:16+00:00",
+              "quote_age_minutes": 15.1,
               "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
               "intraday_symbols": [
                 "^VIX",
@@ -18162,18 +18162,18 @@
               ]
             }
           },
-          "fetched_at": "2026-12-17 11:22 ET",
+          "fetched_at": "2026-12-17 13:06 ET",
           "quote_mode": "regular",
-          "quote_age_minutes": 15.2,
+          "quote_age_minutes": 15.1,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
         },
         "crypto": {
-          "btc_price": "$45,620.50",
+          "btc_price": "$46,326.20",
           "price_trend": "上涨",
-          "oi": "$2,173,614,754 USD",
+          "oi": "$2,197,183,498 USD",
           "oi_trend": "萎缩清算",
           "funding_rate": "0.0064%",
-          "diag_status": "⚪ 【震荡博弈/观望】价格均线缠绕，OI变动平缓(萎缩清算)，系统处于风险真空期。",
+          "diag_status": "📈 【健康延续/持仓】价格企稳 ✖ OI支撑 ✖ 费率常态。真金白银良性流入，多头趋势稳健延续。",
           "bottom_active": false,
           "top_active": false,
           "error": false,
@@ -18182,18 +18182,18 @@
               {
                 "timestamp": "2026-12-16T00:00:00+00:00",
                 "close": 44040.3,
-                "oi": 2172475229.5814,
+                "oi": 2173614753.9603,
                 "funding_rate": 0.003921723002256666,
-                "oi_ma7": 2207704782.0531144,
+                "oi_ma7": 2207867571.2501,
                 "price_ma7": 46171.28571428572
               },
               {
                 "timestamp": "2026-12-17T00:00:00+00:00",
-                "close": 45620.5,
-                "oi": 2173614753.9603,
+                "close": 46326.2,
+                "oi": 2197183498.3875,
                 "funding_rate": 0.006442078176310001,
-                "oi_ma7": 2210478761.9661856,
-                "price_ma7": 45985.6
+                "oi_ma7": 2214008514.6527715,
+                "price_ma7": 46086.41428571429
               }
             ],
             "metadata": {}
@@ -18206,11 +18206,11 @@
           "cta_status": "多头趋势/系统性买入中",
           "cboe_corr": "相关性:22.23(Z:1.1)",
           "cboe_disp": "离散度:39.15(Z:0.5)",
-          "spy_rsp_ratio": 3.3709,
-          "spy_rsp_spy_price": 714.6099853515625,
-          "spy_rsp_rsp_price": 211.9949951171875,
+          "spy_rsp_ratio": 3.3795,
+          "spy_rsp_spy_price": 717.219970703125,
+          "spy_rsp_rsp_price": 212.22500610351562,
           "spy_rsp_quote_mode": "regular",
-          "spy_rsp_intraday_asof": "2026-12-17T16:37:22+00:00",
+          "spy_rsp_intraday_asof": "2026-12-17T18:21:21+00:00",
           "spy_rsp_quote_age_minutes": 0.1,
           "spy_rsp_quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
           "spy_rsp_data_date": "2026-12-17",
@@ -18258,7 +18258,7 @@
           },
           "data_source": "live_market_sources",
           "cache_age_hours": 0.0,
-          "fetched_at": "2026-12-17 11:37 ET",
+          "fetched_at": "2026-12-17 13:21 ET",
           "quote_mode": "regular",
           "quote_age_minutes": 0.1,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
@@ -18288,16 +18288,16 @@
               },
               {
                 "index": "2026-12-17T00:00:00",
-                "^MOVE": 86.720703125,
-                "HYG": 76.19499969482422,
-                "LQD": 103.44499969482422,
-                "^VVIX": 92.11000061035156
+                "^MOVE": 86.63330078125,
+                "HYG": 76.2300033569336,
+                "LQD": 103.44000244140625,
+                "^VVIX": 91.31999969482422
               }
             ],
             "metadata": {
               "quote_mode": "regular",
-              "intraday_asof": "2026-12-17T16:17:15+00:00",
-              "quote_age_minutes": 20.2,
+              "intraday_asof": "2026-12-17T18:02:15+00:00",
+              "quote_age_minutes": 19.2,
               "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
               "intraday_symbols": [
                 "^MOVE",
@@ -18305,22 +18305,22 @@
               ]
             }
           },
-          "fetched_at": "2026-12-17 11:17 ET",
+          "fetched_at": "2026-12-17 13:02 ET",
           "quote_mode": "regular",
-          "quote_age_minutes": 20.2,
+          "quote_age_minutes": 19.2,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
         },
         "vxn": {
-          "current_spread": 6.96,
-          "current_ratio": 1.33,
-          "fast_curr": 7.11,
-          "slow_curr": 8.04,
+          "current_spread": 7.38,
+          "current_ratio": 1.36,
+          "fast_curr": 7.25,
+          "slow_curr": 8.08,
           "bottom_active": false,
           "top_active": false,
           "error": false,
           "combined_diag": "🟢 【常态牛市】情绪均衡。多头 EV 模型正常运转，拥抱趋势。",
           "spread_diag": "【动能收敛】快线运行于慢线下方，科技股溢价风险维持常态化修复。",
-          "ratio_diag": "【常态均衡】比率(1.33)在健康区间，风格资产未出现单边撕裂。",
+          "ratio_diag": "【极端过热】比率(1.36)突破1.35。纳指多头对冲严重踩踏，极度拥挤。",
           "df_hist": {
             "rows": [
               {
@@ -18334,17 +18334,17 @@
               },
               {
                 "date": "2026-12-17T00:00:00",
-                "^VXN": 27.8799991607666,
-                "^VIX": 20.920000076293945,
-                "Spread": 6.959999084472656,
-                "Ratio": 1.3326959397270541,
-                "Spread_Fast": 7.107785422481787,
-                "Spread_Slow": 8.036988938684985
+                "^VXN": 27.989999771118164,
+                "^VIX": 20.610000610351562,
+                "Spread": 7.379999160766602,
+                "Ratio": 1.3580785512961087,
+                "Spread_Fast": 7.2477854479131025,
+                "Spread_Slow": 8.075170763802618
               }
             ],
             "metadata": {
               "quote_mode": "regular",
-              "intraday_asof": "2026-12-17T16:22:16+00:00",
+              "intraday_asof": "2026-12-17T18:06:16+00:00",
               "quote_age_minutes": 15.2,
               "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
               "intraday_symbols": [
@@ -18353,7 +18353,7 @@
               ]
             }
           },
-          "fetched_at": "2026-12-17 11:22 ET",
+          "fetched_at": "2026-12-17 13:06 ET",
           "quote_mode": "regular",
           "quote_age_minutes": 15.2,
           "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
@@ -18361,15 +18361,15 @@
         "quotes": {
           "rows": [
             {
-              "symbol": "IWM",
-              "price": 264.2200012207031,
-              "timestamp": "2026-12-17T16:37:25+00:00",
+              "symbol": "QQQ",
+              "price": 664.6199951171875,
+              "timestamp": "2026-12-17T18:21:22+00:00",
               "source": "Yahoo 5分钟线（供应商可能延迟）"
             },
             {
-              "symbol": "^GSPC",
-              "price": 7155.080078125,
-              "timestamp": "2026-12-17T16:37:26+00:00",
+              "symbol": "^NDX",
+              "price": 27297.97265625,
+              "timestamp": "2026-12-17T18:21:22+00:00",
               "source": "Yahoo 5分钟线（供应商可能延迟）"
             }
           ],
@@ -18391,8 +18391,8 @@
           "LQD": "2026-12-17"
         }
       },
-      "id": "dcc9d8933de9f76fe839751454728e8fc39c744ed075fe111bc5ff8547c22a52",
-      "observed_at": "2026-12-17T16:37:29.953087+00:00",
+      "id": "2bf1d72ca2aa03e79eeb710b8be7f4c217da1acfb053c8559c76dfcc20295b2c",
+      "observed_at": "2026-12-17T18:21:26.768785+00:00",
       "trade_date": "2026-12-17",
       "session": "regular",
       "quality_ok": true,
