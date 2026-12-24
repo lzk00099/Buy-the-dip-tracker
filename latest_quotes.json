@@ -1,35 +1,4 @@
 {
-  "observed_at": "2026-12-24T19:29:41.503902+00:00",
-  "quotes": [
-    {
-      "symbol": "RSP",
-      "price": 217.65,
-      "timestamp": "2026-12-24T18:55:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "LQD",
-      "price": 103.04,
-      "timestamp": "2026-12-24T18:55:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "IWM",
-      "price": 268.02,
-      "timestamp": "2026-12-24T19:05:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "SPY",
-      "price": 739.95,
-      "timestamp": "2026-12-24T19:25:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    },
-    {
-      "symbol": "QQQ",
-      "price": 679.8895,
-      "timestamp": "2026-12-24T19:25:00+00:00",
-      "source": "Yahoo 5分钟线（供应商可能延迟）"
-    }
-  ]
+  "observed_at": "2026-12-24T23:45:58.587893+00:00",
+  "quotes": []
 }
