@@ -1,0 +1,353 @@
+{
+  "version": "3.0-observed-20260930",
+  "scores": {
+    "weighted_risk": 28.560988950880645,
+    "weighted_opportunity": 35.51398461145753,
+    "macro_adjustment": -7.0,
+    "neutral_baseline": 7.461401013747584,
+    "net_risk": -21.41439667432447
+  },
+  "components": [
+    {
+      "id": 2,
+      "risk_score": 50,
+      "opportunity_score": 0,
+      "effective_weight": 1.2420000000000002
+    },
+    {
+      "id": 1,
+      "risk_score": 12,
+      "opportunity_score": 68,
+      "effective_weight": 0.925
+    },
+    {
+      "id": 5,
+      "risk_score": 18,
+      "opportunity_score": 80,
+      "effective_weight": 0.9675999999999999
+    },
+    {
+      "id": 6,
+      "risk_score": 24,
+      "opportunity_score": 24,
+      "effective_weight": 0.9660000000000001
+    },
+    {
+      "id": 4,
+      "risk_score": 30,
+      "opportunity_score": 25,
+      "effective_weight": 0.7215999999999999
+    },
+    {
+      "id": 3,
+      "risk_score": 32,
+      "opportunity_score": 20,
+      "effective_weight": 0.6624
+    }
+  ],
+  "inputs": {
+    "dix": {
+      "error": false,
+      "is_mock": false,
+      "dix": 45.18398033972403,
+      "gex": 5057661187.849999,
+      "df": {
+        "rows": [
+          {
+            "index": 3935,
+            "date": "2026-12-23T00:00:00",
+            "price": 7378.44,
+            "dix": 44.84509221009868,
+            "gex": 6283869726.55
+          },
+          {
+            "index": 3936,
+            "date": "2026-12-24T00:00:00",
+            "price": 7430.93,
+            "dix": 45.18398033972403,
+            "gex": 5057661187.849999
+          }
+        ],
+        "metadata": {}
+      },
+      "data_date": "2026-12-24",
+      "fetched_at": "2026-12-24 收盘（SqueezeMetrics）"
+    },
+    "vix": {
+      "vix": 15.5,
+      "vix3m": 18.36,
+      "ratio": 1.185,
+      "prev_ratio": 1.262,
+      "bottom_active": false,
+      "top_active": false,
+      "error": false,
+      "vix_diag_status": "🟡 风险提示：高位自满情绪规律性压制（建议提高保护性止盈）",
+      "vix_ratio_diag": "【比率高位常规自满】当前比率(1.185)处于1.15-1.25敏感带 [EMA5:1.191, EMA21:1.106]，快线维持在慢线上方。市场多头乐观情绪正常化积压，可持股但禁止加杠杆。",
+      "vix_spot_diag": "【现货常态理性】当前VIX现货为 15.50，处于合理宽幅震荡区间，情绪中性，大盘系统性踩踏概率较低。",
+      "df": {
+        "rows": [
+          {
+            "date": "2026-12-24T00:00:00",
+            "^VIX": 14.82,
+            "^VIX3M": 18.71,
+            "Ratio": 1.2624831309041835,
+            "Ratio_Fast": 1.1941948091882941,
+            "Ratio_Slow": 1.0976747054311589
+          },
+          {
+            "date": "2026-12-28T00:00:00",
+            "^VIX": 15.5,
+            "^VIX3M": 18.360000610351562,
+            "Ratio": 1.1845161684097782,
+            "Ratio_Fast": 1.1909685955954554,
+            "Ratio_Slow": 1.1055693838837606
+          }
+        ],
+        "metadata": {
+          "quote_mode": "regular",
+          "intraday_asof": "2026-12-28T20:35:16+00:00",
+          "quote_age_minutes": 15.1,
+          "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
+          "intraday_symbols": [
+            "^VIX",
+            "^VIX3M"
+          ]
+        }
+      },
+      "fetched_at": "2026-12-28 15:35 ET",
+      "quote_mode": "regular",
+      "quote_age_minutes": 15.1,
+      "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
+    },
+    "crypto": {
+      "btc_price": "$48,621.40",
+      "price_trend": "下跌",
+      "oi": "$2,381,644,465 USD",
+      "oi_trend": "萎缩清算",
+      "funding_rate": "0.0029%",
+      "diag_status": "⚪ 【震荡博弈/观望】价格均线缠绕，OI变动平缓(萎缩清算)，系统处于风险真空期。",
+      "bottom_active": false,
+      "top_active": false,
+      "error": false,
+      "hist_df": {
+        "rows": [
+          {
+            "timestamp": "2026-12-27T00:00:00+00:00",
+            "close": 49282.7,
+            "oi": 2396824200.319,
+            "funding_rate": 0.0008853076406033334,
+            "oi_ma7": 2375197033.6133,
+            "price_ma7": 48269.885714285716
+          },
+          {
+            "timestamp": "2026-12-28T00:00:00+00:00",
+            "close": 48621.4,
+            "oi": 2381644465.2809,
+            "funding_rate": 0.0029360321670066666,
+            "oi_ma7": 2402107818.0529284,
+            "price_ma7": 48780.42857142857
+          }
+        ],
+        "metadata": {}
+      },
+      "data_date": "2026-12-28",
+      "fetched_at": "2026-12-28 UTC 日线（非实时BTC）"
+    },
+    "quant": {
+      "error": false,
+      "cta_status": "多头趋势/系统性买入中",
+      "cboe_corr": "相关性:9.70(Z:-0.7)",
+      "cboe_disp": "离散度:33.99(Z:-1.9)",
+      "spy_rsp_ratio": 3.3936,
+      "spy_rsp_spy_price": 738.0800170898438,
+      "spy_rsp_rsp_price": 217.49000549316406,
+      "spy_rsp_quote_mode": "regular",
+      "spy_rsp_intraday_asof": "2026-12-28T20:50:21+00:00",
+      "spy_rsp_quote_age_minutes": 0.1,
+      "spy_rsp_quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
+      "spy_rsp_data_date": "2026-12-28",
+      "cta_bottom_active": false,
+      "cta_top_active": false,
+      "corr_bottom_active": true,
+      "breadth_top_active": false,
+      "corr_is_broken": false,
+      "corr_date": "2026-12-24",
+      "dspx_date": "2026-12-24",
+      "corr_intraday": null,
+      "dspx_intraday": null,
+      "cboe_intraday_phase": "regular",
+      "corr_diag": "【相关性退潮(Z:-0.7)】市场共振消退，逐步回归理性",
+      "disp_diag": "【离散度收敛(Z:-1.9)】板块轮动均衡，非极端撕裂期",
+      "combined_diag": "⏳ 【象限 IV: 均衡收敛】常态低波运行，系统性风险真空期，个股特异性健康回归",
+      "corr_risk_level": "低风险",
+      "corr_risk_diag": "离散度收敛，板块内部结构较均衡，系统性尾部风险暂未抬头。",
+      "df_hist": {
+        "rows": [
+          {
+            "Date": "2026-12-24T00:00:00",
+            "corr": 9.7,
+            "corr_fast": 12.452944152937203,
+            "corr_slow": 16.643967362053868,
+            "dspx": 33.99,
+            "dsp_fast": 34.99099463973638,
+            "dsp_slow": 37.454619078964846,
+            "cta_shorts": 0,
+            "cta_longs": 0
+          },
+          {
+            "Date": "2026-12-28T00:00:00",
+            "corr": null,
+            "corr_fast": null,
+            "corr_slow": null,
+            "dspx": null,
+            "dsp_fast": null,
+            "dsp_slow": null,
+            "cta_shorts": 0,
+            "cta_longs": 0
+          }
+        ],
+        "metadata": {}
+      },
+      "data_source": "live_market_sources",
+      "cache_age_hours": 0.0,
+      "fetched_at": "2026-12-28 15:50 ET",
+      "quote_mode": "regular",
+      "quote_age_minutes": 0.1,
+      "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
+    },
+    "macro": {
+      "error": false,
+      "level": "机会",
+      "status": "🟢 宏观补充雷达：外部流动性压力缓和，可提升抄底信号可信度。",
+      "details": "HYG/LQD使用盘前/日内快照；MOVE/VVIX仍按官方盘后日线；授权波动率盘中快照: ^MOVE, ^VVIX（Yahoo 5分钟线（供应商可能延迟））；MOVE债券波动Z:-1.1，利率冲击降温；VVIX波动尾部Z:-1.6，期权尾部恐慌缓和",
+      "risk_points": 0,
+      "opportunity_points": 7,
+      "net_adjustment": -7,
+      "source_dates": {
+        "^MOVE": "2026-12-28",
+        "^VVIX": "2026-12-28",
+        "HYG": "2026-12-28",
+        "LQD": "2026-12-28"
+      },
+      "hist_df": {
+        "rows": [
+          {
+            "index": "2026-12-24T00:00:00",
+            "^MOVE": 82.7300033569336,
+            "HYG": 76.37000274658203,
+            "LQD": 103.04000091552734,
+            "^VVIX": 79.12
+          },
+          {
+            "index": "2026-12-28T00:00:00",
+            "^MOVE": 89.19000244140625,
+            "HYG": 76.28569793701172,
+            "LQD": 102.90989685058594,
+            "^VVIX": 78.94000244140625
+          }
+        ],
+        "metadata": {
+          "quote_mode": "regular",
+          "intraday_asof": "2026-12-28T20:32:15+00:00",
+          "quote_age_minutes": 18.2,
+          "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
+          "intraday_symbols": [
+            "^MOVE",
+            "^VVIX"
+          ]
+        }
+      },
+      "fetched_at": "2026-12-28 15:32 ET",
+      "quote_mode": "regular",
+      "quote_age_minutes": 18.2,
+      "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
+    },
+    "vxn": {
+      "current_spread": 5.87,
+      "current_ratio": 1.38,
+      "fast_curr": 5.83,
+      "slow_curr": 7.04,
+      "bottom_active": false,
+      "top_active": false,
+      "error": false,
+      "combined_diag": "🟢 【常态牛市】情绪均衡。多头 EV 模型正常运转，拥抱趋势。",
+      "spread_diag": "【动能收敛】快线运行于慢线下方，科技股溢价风险维持常态化修复。",
+      "ratio_diag": "【极端过热】比率(1.38)突破1.35。纳指多头对冲严重踩踏，极度拥挤。",
+      "df_hist": {
+        "rows": [
+          {
+            "date": "2026-12-24T00:00:00",
+            "^VXN": 20.14,
+            "^VIX": 14.82,
+            "Spread": 5.32,
+            "Ratio": 1.358974358974359,
+            "Spread_Fast": 5.807966296097568,
+            "Spread_Slow": 7.155596744890672
+          },
+          {
+            "date": "2026-12-28T00:00:00",
+            "^VXN": 21.3700008392334,
+            "^VIX": 15.5,
+            "Spread": 5.870000839233398,
+            "Ratio": 1.3787097315634451,
+            "Spread_Fast": 5.828644477142845,
+            "Spread_Slow": 7.038724389830919
+          }
+        ],
+        "metadata": {
+          "quote_mode": "regular",
+          "intraday_asof": "2026-12-28T20:35:16+00:00",
+          "quote_age_minutes": 15.2,
+          "quote_sources": "Yahoo 5分钟线（供应商可能延迟）",
+          "intraday_symbols": [
+            "^VXN",
+            "^VIX"
+          ]
+        }
+      },
+      "fetched_at": "2026-12-28 15:35 ET",
+      "quote_mode": "regular",
+      "quote_age_minutes": 15.2,
+      "quote_sources": "Yahoo 5分钟线（供应商可能延迟）"
+    },
+    "quotes": {
+      "rows": [
+        {
+          "symbol": "LQD",
+          "price": 102.90989685058594,
+          "timestamp": "2026-12-28T20:50:23+00:00",
+          "source": "Yahoo 5分钟线（供应商可能延迟）"
+        },
+        {
+          "symbol": "^GSPC",
+          "price": 7412.259765625,
+          "timestamp": "2026-12-28T20:50:23+00:00",
+          "source": "Yahoo 5分钟线（供应商可能延迟）"
+        }
+      ],
+      "metadata": {
+        "provider_errors": []
+      }
+    },
+    "source_dates": {
+      "DIX": "2026-12-24",
+      "VIX/VIX3M": "2026-12-28",
+      "VXN/VIX": "2026-12-28",
+      "ETF": "2026-12-28",
+      "COR1M": "2026-12-24",
+      "DSPX": "2026-12-24",
+      "OKX": "2026-12-28",
+      "^MOVE": "2026-12-28",
+      "^VVIX": "2026-12-28",
+      "HYG": "2026-12-28",
+      "LQD": "2026-12-28"
+    }
+  },
+  "id": "b486c942bbd819740f1037dbdb4a1b399f968eb76ee82351fdb5edfd4a2f6245",
+  "observed_at": "2026-12-28T20:50:29.560554+00:00",
+  "trade_date": "2026-12-28",
+  "session": "regular",
+  "quality_ok": true,
+  "input_trade_date": "2026-12-28",
+  "origin": "scheduled_observation"
+}
