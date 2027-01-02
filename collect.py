@@ -3,6 +3,7 @@
 SENTINEL_DATA_DIR points at the checked-out market-data branch. Credentials
 come only from Actions secrets; observation exports never include credentials.
 """
+import json
 import os
 from pathlib import Path
 import sys
@@ -24,7 +25,16 @@ def main():
         return 1
     print('Observed:', record['observed_at'], 'data date:',record['trade_date'],
           'complete:',record['quality_ok'])
-    return 0 if record['quality_ok'] else 1
+    if not record['quality_ok']:
+        health_path = Path(os.environ.get('SENTINEL_DATA_DIR', '.sentinel-data')) / 'health.json'
+        try:
+            missing = json.loads(health_path.read_text(encoding='utf-8')).get('missing') or []
+        except (OSError, ValueError, TypeError):
+            missing = []
+        if missing:
+            print('Incomplete inputs:', '; '.join(missing))
+        return 1
+    return 0
 
 
 if __name__ == '__main__':

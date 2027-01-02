@@ -194,6 +194,53 @@ def _extract_yahoo_close(raw, requested_tickers):
     close = close[~close.index.duplicated(keep='last')].sort_index()
     return close.apply(pd.to_numeric, errors='coerce').dropna(how='all')
 
+
+def _normalize_daily_series(series, name=None):
+    if series is None:
+        return pd.Series(dtype=float, name=name)
+    result = pd.to_numeric(series, errors='coerce')
+    result.index = (
+        pd.to_datetime(result.index, errors='coerce', utc=True)
+        .tz_convert(None)
+        .normalize()
+    )
+    result = result.loc[~result.index.isna()].dropna().sort_index()
+    result = result[~result.index.duplicated(keep='last')]
+    if name is not None:
+        result.name = name
+    return result
+
+
+def _last_valid_day(series):
+    cleaned = _normalize_daily_series(series)
+    if cleaned.empty:
+        return None
+    return pd.Timestamp(cleaned.index[-1]).date().isoformat()
+
+
+def _expected_daily_day():
+    return get_market_session()['last_completed']
+
+
+def _series_is_stale(series, expected_day=None):
+    expected_day = expected_day or _expected_daily_day()
+    last = _last_valid_day(series)
+    return last is None or last < expected_day
+
+
+def _merge_daily_series(primary, fallback, name=None):
+    left = _normalize_daily_series(primary, name=name)
+    right = _normalize_daily_series(fallback, name=name)
+    if left.empty:
+        return right
+    if right.empty:
+        return left
+    merged = left.combine_first(right).sort_index()
+    if name is not None:
+        merged.name = name
+    return merged
+
+
 def _download_yahoo_chart_symbol(symbol):
     encoded_symbol = quote(symbol, safe='')
     params = {"range": "1y", "interval": "1d", "events": "history"}
@@ -294,7 +341,7 @@ def _download_nasdaq_history_symbol(symbol):
 def fetch_yahoo_core_close():
     """
     仅保留一个 Yahoo 批次，并关闭 yfinance 多线程，避免冷启动时请求风暴。
-    yfinance 失败时依次尝试 NASDAQ 官方历史行情与 Yahoo chart 端点；
+    yfinance 失败、样本不足或最新交易日缺失时，依次尝试 Yahoo chart 与 NASDAQ 官方历史行情；
     仍失败则读取最近成功缓存。
     此函数抛出的异常不会被 st.cache_data 缓存。
     """
@@ -329,43 +376,52 @@ def fetch_yahoo_core_close():
     except Exception as exc:
         errors.append(f"yfinance: {exc}")
 
-    missing = [
-        symbol for symbol in YAHOO_CORE_TICKERS
-        if symbol != '^MOVE'
-        and (symbol not in close.columns or close[symbol].dropna().shape[0] < 30)
-    ]
-    for symbol in missing:
-        try:
-            close[symbol] = _download_nasdaq_history_symbol(symbol)
-            time.sleep(0.15)
-        except Exception as exc:
-            errors.append(str(exc))
+    def _yahoo_symbol_needs_refresh(frame, symbol, min_samples):
+        series = frame[symbol] if symbol in frame.columns else pd.Series(dtype=float)
+        return series.dropna().shape[0] < min_samples or _series_is_stale(series)
 
-    missing = [
+    def _refresh_yahoo_symbols(frame, symbols, downloader, pause):
+        consecutive_failures = 0
+        for symbol in symbols:
+            try:
+                fallback = downloader(symbol)
+                existing = frame[symbol] if symbol in frame.columns else pd.Series(dtype=float)
+                frame[symbol] = _merge_daily_series(existing, fallback, name=symbol)
+                consecutive_failures = 0
+                time.sleep(pause)
+            except Exception as exc:
+                errors.append(str(exc))
+                consecutive_failures += 1
+                if consecutive_failures >= 2:
+                    # 同一出口连续失败通常是 IP 级限流，继续逐代码重试只会加重封锁。
+                    break
+        return frame
+
+    # yfinance 批量日线经常先给出指数、ETF 收盘仍为空；样本够长但日期落后时也要降级补齐。
+    stale_or_short = [
         symbol for symbol in YAHOO_CORE_TICKERS
-        if symbol != '^MOVE'
-        and (symbol not in close.columns or close[symbol].dropna().shape[0] < 30)
+        if _yahoo_symbol_needs_refresh(close, symbol, 30)
     ]
+    close = _refresh_yahoo_symbols(close, stale_or_short, _download_yahoo_chart_symbol, 0.35)
+
+    nasdaq_needed = [
+        symbol for symbol in YAHOO_CORE_TICKERS
+        if symbol != '^MOVE' and _yahoo_symbol_needs_refresh(close, symbol, 30)
+    ]
+    close = _refresh_yahoo_symbols(close, nasdaq_needed, _download_nasdaq_history_symbol, 0.15)
+
     live_has_required = all(
         symbol in close.columns and close[symbol].dropna().shape[0] >= 126
         for symbol in YAHOO_REQUIRED_TICKERS
     )
     if not live_has_required and cached_has_required:
-        # 已有最后成功数据时不要在 NASDAQ 降级也失败后继续轰炸 Yahoo。
-        return cached
-
-    consecutive_failures = 0
-    for symbol in missing:
-        try:
-            close[symbol] = _download_yahoo_chart_symbol(symbol)
-            consecutive_failures = 0
-            time.sleep(0.35)
-        except Exception as exc:
-            errors.append(str(exc))
-            consecutive_failures += 1
-            if consecutive_failures >= 2:
-                # 同一出口连续失败通常是 IP 级限流，继续逐代码重试只会加重封锁。
-                break
+        # 已有最后成功数据时不要在降级也失败后继续轰炸 Yahoo。
+        close = cached.copy()
+        cached_stale = [
+            symbol for symbol in YAHOO_CORE_TICKERS
+            if _yahoo_symbol_needs_refresh(close, symbol, 30)
+        ]
+        close = _refresh_yahoo_symbols(close, cached_stale, _download_yahoo_chart_symbol, 0.35)
 
     has_required = all(
         symbol in close.columns and close[symbol].dropna().shape[0] >= 126
@@ -858,8 +914,10 @@ def _fetch_cboe_official_history_cached(symbol):
             )
             if result.shape[0] < 30:
                 raise RuntimeError(f"CBOE {symbol} 有效样本不足")
-            _write_frame_cache(result, cache_name)
-            return result.iloc[:, 0].rename(symbol.upper())
+            series = result.iloc[:, 0].rename(symbol.upper())
+            series = _fill_stale_cboe_from_yahoo(symbol, series)
+            _write_frame_cache(series.to_frame(symbol.upper()), cache_name)
+            return series
         except Exception as exc:
             last_error = exc
             if attempt == 0:
@@ -867,8 +925,21 @@ def _fetch_cboe_official_history_cached(symbol):
 
     cached = _read_frame_cache(cache_name)
     if not cached.empty:
-        return cached.iloc[:, 0].rename(symbol.upper())
+        series = cached.iloc[:, 0].rename(symbol.upper())
+        return _fill_stale_cboe_from_yahoo(symbol, series)
     raise RuntimeError(f"CBOE {symbol} 数据不可用: {last_error}")
+
+
+def _fill_stale_cboe_from_yahoo(symbol, series):
+    """CBOE 官方 CSV 收盘后常晚于 Yahoo 日线；只补官方尚未发布的日期。"""
+    series = _normalize_daily_series(series, name=symbol.upper())
+    if not _series_is_stale(series):
+        return series
+    try:
+        yahoo = _download_yahoo_chart_symbol('^' + symbol.upper())
+        return _merge_daily_series(series, yahoo, name=symbol.upper())
+    except Exception:
+        return series
 
 def fetch_cboe_official_history(symbol):
     try:
